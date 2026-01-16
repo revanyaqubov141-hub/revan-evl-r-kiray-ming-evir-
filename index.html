@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Mingəçevir kirayə evlər — axtarış, filter, seçilmişlər və modern UI." />
+  <title>Mingəçevir Kirayə Evlər</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Əsas kontentə keç</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">MK</div>
+        <div class="brand__text">
+          <div class="brand__title">Mingəçevir Kirayə</div>
+          <div class="brand__subtitle">kirayə evlər • mənzillər • həyət evləri</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button id="themeBtn" class="btn btn--ghost" type="button" aria-pressed="false" title="Tema dəyiş">
+          <span class="icon" aria-hidden="true">☾</span>
+          <span class="btn__text">Dark</span>
+        </button>
+
+        <button id="favoritesBtn" class="btn btn--ghost" type="button" aria-pressed="false" title="Seçilmişlər">
+          <span class="icon" aria-hidden="true">❤</span>
+          <span class="btn__text">Seçilmişlər</span>
+          <span id="favCount" class="pill" aria-label="Seçilmişlərin sayı">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <section class="hero">
+      <div class="hero__content">
+        <h1>Mingəçevirdə kirayə ev tap</h1>
+        <p>
+          Axtar, filterlə, qiymətə görə sırala. Elanların məlumatları nümunədir — istədiyin kimi dəyişə bilərsən.
+        </p>
+
+        <div class="searchbar" role="search">
+          <label class="sr-only" for="q">Axtarış</label>
+          <input id="q" type="search" placeholder="Məs: 2 otaqlı, mərkəz, Kür sahili..." autocomplete="off" />
+          <button id="clearSearch" class="btn btn--ghost" type="button" title="Təmizlə">Təmizlə</button>
+        </div>
+
+        <div class="chips" aria-label="Sürətli filterlər">
+          <button class="chip" data-quick="type:Mənzil" type="button">Mənzil</button>
+          <button class="chip" data-quick="type:Həyət evi" type="button">Həyət evi</button>
+          <button class="chip" data-quick="rooms:2" type="button">2 otaqlı</button>
+          <button class="chip" data-quick="furnished:true" type="button">Mebelli</button>
+          <button class="chip" data-quick="priceMax:500" type="button">₼500-ə qədər</button>
+        </div>
+      </div>
+
+      <div class="hero__stats" aria-label="Qısa məlumat">
+        <div class="stat">
+          <div class="stat__num" id="totalCount">0</div>
+          <div class="stat__label">ümumi elan</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num" id="visibleCount">0</div>
+          <div class="stat__label">göstərilən</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num" id="avgPrice">—</div>
+          <div class="stat__label">orta qiymət</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel" aria-label="Filter paneli">
+        <div class="panel__header">
+          <h2>Filterlər</h2>
+          <button id="resetBtn" class="btn btn--ghost" type="button">Sıfırla</button>
+        </div>
+
+        <div class="field">
+          <label for="type">Əmlak növü</label>
+          <select id="type">
+            <option value="">Hamısı</option>
+            <option value="Mənzil">Mənzil</option>
+            <option value="Həyət evi">Həyət evi</option>
+            <option value="Villa">Villa</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="district">Rayon / ərazi</label>
+          <select id="district">
+            <option value="">Hamısı</option>
+            <option value="Mərkəz">Mərkəz</option>
+            <option value="Kür sahili">Kür sahili</option>
+            <option value="Bağlar">Bağlar</option>
+            <option value="Avtovağzal tərəf">Avtovağzal tərəf</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rooms">Otaq sayı</label>
+          <select id="rooms">
+            <option value="">Hamısı</option>
+            <option value="1">1 otaq</option>
+            <option value="2">2 otaq</option>
+            <option value="3">3 otaq</option>
+            <option value="4">4+ otaq</option>
+          </select>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="minPrice">Min qiymət (₼)</label>
+            <input id="minPrice" type="number" min="0" step="10" placeholder="məs: 200" />
+          </div>
+          <div class="field">
+            <label for="maxPrice">Max qiymət (₼)</label>
+            <input id="maxPrice" type="number" min="0" step="10" placeholder="məs: 800" />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="minArea">Min sahə (m²)</label>
+            <input id="minArea" type="number" min="0" step="5" placeholder="məs: 40" />
+          </div>
+          <div class="field">
+            <label for="maxArea">Max sahə (m²)</label>
+            <input id="maxArea" type="number" min="0" step="5" placeholder="məs: 120" />
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle">
+            <input id="furnished" type="checkbox" />
+            <span>Mebelli</span>
+          </label>
+
+          <label class="toggle">
+            <input id="hasPhoto" type="checkbox" />
+            <span>Şəkilli</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="sort">Sıralama</label>
+          <select id="sort">
+            <option value="new">Ən yeni</option>
+            <option value="priceAsc">Qiymət: ucuz → baha</option>
+            <option value="priceDesc">Qiymət: baha → ucuz</option>
+            <option value="areaDesc">Sahə: böyük → kiçik</option>
+          </select>
+        </div>
+
+        <div class="hint">
+          <div class="hint__title">Qeyd</div>
+          <p>
+            Real elanları əlavə etmək üçün <b>script.js</b> faylındakı <code>LISTINGS</code> massivinə yeni obyekt əlavə et.
+          </p>
+        </div>
+      </aside>
+
+      <section class="content" aria-label="Elanlar siyahısı">
+        <div class="content__header">
+          <h2>Elanlar</h2>
+          <div class="content__meta">
+            <span id="resultText" class="muted">—</span>
+          </div>
+        </div>
+
+        <div id="grid" class="grid" aria-live="polite"></div>
+
+        <div id="empty" class="empty hidden">
+          <div class="empty__icon" aria-hidden="true">🔎</div>
+          <h3>Heç nə tapılmadı</h3>
+          <p>Filterləri dəyiş və ya axtarışı sadələşdir.</p>
+          <button id="emptyReset" class="btn" type="button">Filterləri sıfırla</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="presentation"></div>
+  <dialog id="modal" class="modal" aria-label="Elan detalları">
+    <div class="modal__header">
+      <div>
+        <h3 id="modalTitle">—</h3>
+        <div id="modalSub" class="muted">—</div>
+      </div>
+      <button id="closeModal" class="btn btn--ghost" type="button" aria-label="Bağla">✕</button>
+    </div>
+
+    <div class="modal__body">
+      <div class="modal__media">
+        <img id="modalImg" alt="Elanın şəkli" />
+        <div class="modal__thumbs" id="modalThumbs" aria-label="Şəkillər"></div>
+      </div>
+
+      <div class="modal__info">
+        <div class="priceline">
+          <div class="price" id="modalPrice">—</div>
+          <div class="badges" id="modalBadges"></div>
+        </div>
+
+        <div class="specs" id="modalSpecs"></div>
+
+        <div class="desc" id="modalDesc"></div>
+
+        <div class="actions">
+          <a id="callBtn" class="btn" href="#" rel="noopener">Zəng et</a>
+          <a id="waBtn" class="btn btn--ghost" href="#" rel="noopener">WhatsApp</a>
+          <a id="mapBtn" class="btn btn--ghost" href="#" target="_blank" rel="noopener">Xəritədə aç</a>
+        </div>
+
+        <div class="modal__footer">
+          <button id="favToggleModal" class="btn btn--ghost" type="button">❤ Seçilmişlərə əlavə et</button>
+          <span class="muted small">* Demo məlumatdır. Real əlaqə nömrəsi/ünvanı sənin məlumatlarınla əvəz et.</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="muted">© <span id="year"></span> Mingəçevir Kirayə • HTML/CSS/JS</span>
+      <span class="muted small">Offline işləyir • localStorage: seçilmişlər & tema</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
